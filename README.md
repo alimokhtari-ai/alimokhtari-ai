@@ -1,46 +1,33 @@
-# Ali Mokhtari — Applied AI Builder × Educator
+# Ali Mokhtari — Applied AI Builder & Educator
 
-I build practical AI systems, agent evaluations, and automation tools—and document the reasoning clearly enough for others to use and extend them.
+I build AI systems around a simple idea: **the technology can be complex; using it should not be.**
 
-## Focus
+My work connects agent reliability, practical product engineering, and education. I start with a human problem, borrow ideas across domains, then build the smallest useful system that can be tested, explained and improved.
 
-- Applied AI, agent workflows, and evaluation systems
-- Automation for real-world operations
-- Developer tools and reusable workflows
-- Clear technical education and accessible product experiences
+[Portfolio](https://alimokhtari-ai.github.io/) · [How I think about AI](docs/AI_PHILOSOPHY.md) · [Project case studies](docs/CASE_STUDIES.md)
 
-## Selected open-source work
+## Selected work
 
-### [Agent Eval Lab](https://github.com/alimokhtari-ai/agent-eval-lab)
+| Project | What it demonstrates | Evidence |
+| --- | --- | --- |
+| [Agent Eval Lab](https://github.com/alimokhtari-ai/agent-eval-lab) | Provider-neutral agent evaluations, tool policies, failure recovery and regression gates | [v0.3.0](https://github.com/alimokhtari-ai/agent-eval-lab/releases/tag/v0.3.0) · [44 core + 75 support fixtures](https://github.com/alimokhtari-ai/agent-eval-lab/blob/main/README.md) |
+| [RAVAL](https://github.com/alimokhtari-ai/alimokhtari-ai.github.io/tree/main/raval) | A Persian vehicle-quote workflow that separates model-assisted extraction from deterministic financial calculation | [Source and limitations](https://github.com/alimokhtari-ai/alimokhtari-ai.github.io/blob/main/raval/README.md) |
+| [DAKHL](https://github.com/alimokhtari-ai/alimokhtari-ai.github.io/tree/main/dakhl) | An offline-first, Persian personal-finance app: local storage, Jalali dates and validated backups | [Live demo](https://alimokhtari-ai.github.io/dakhl/) · [Verification](https://github.com/alimokhtari-ai/alimokhtari-ai.github.io/blob/main/dakhl/README.md) |
+| [Human Simple Frontstage](https://github.com/alimokhtari-ai/human-simple-frontstage) | Agent Skill for clear Persian interfaces and explanations | [Skill + examples](https://github.com/alimokhtari-ai/human-simple-frontstage/tree/main/skills/human-simple-frontstage) |
+| [Plain Language Product Copy](https://github.com/alimokhtari-ai/plain-language-product-copy) | Agent Skill for clear English product language that preserves facts and limitations | [Source](https://github.com/alimokhtari-ai/plain-language-product-copy) |
 
-An offline-first Python harness for evaluating AI-agent tool use, structured outputs, latency budgets, and failure behavior. It uses deterministic task fixtures, transparent grading, and CI validation without pretending that a mock adapter is a production-model benchmark.
+The evaluation suites and product demos use synthetic or sample data. They are evidence of tested behavior under defined conditions, not claims about production usage or hosted-model performance.
 
-### [Plain Language Product Copy](https://github.com/alimokhtari-ai/plain-language-product-copy)
+## The way I build
 
-An open Agent Skill for converting dense AI, product, and technical language into clear, trustworthy user-facing English. It includes practical examples, quality gates, reproducible installation, and automated package validation.
+- Start with a real task, not a model or a trend.
+- Let models handle ambiguity; rely on deterministic code where exactness matters.
+- Keep consequential actions within explicit permission and approval boundaries.
+- Test failure paths and show limitations, not just happy-path demos.
+- Make the result understandable for people who are not AI specialists.
 
-### [Human Simple Frontstage](https://github.com/alimokhtari-ai/human-simple-frontstage)
+## Learning & teaching
 
-A portable Agent Skill for turning complex product, AI, and technical language into clear, natural Persian—while preserving meaning, truth, and dignity.
+I care about helping people understand what AI can and cannot do, then use it independently. My preferred approach is to explain a concept through a tangible example, demonstrate it, practice together and make room for independent work.
 
-## Engineering signals
-
-- Deterministic evaluation fixtures, focused documentation, and reproducible setup
-- Automated validation through GitHub Actions across supported runtimes
-- Clear contribution, security, and conduct standards for reusable projects
-- Product-language work that treats clarity, privacy, and informed choice as requirements
-
-## How I work
-
-- Start with a real problem and make the outcome measurable.
-- Build maintainable, well-documented software.
-- Treat clarity, privacy, and reliability as product requirements.
-- Share useful work in public whenever possible.
-
-## Collaboration
-
-I am open to thoughtful collaboration on useful AI, automation, developer-tooling, and product-clarity projects.
-
----
-
-_This profile is a living record of work in progress. Each featured repository includes context, documentation, and reproducible setup instructions._
+I welcome conversations about applied AI engineering, agent evaluation, automation, developer tools, and accessible AI products.
