@@ -1,33 +1,29 @@
-# Ali Mokhtari — Applied AI Builder & Educator
+# Ali Mokhtari
 
-I build AI systems around a simple idea: **the technology can be complex; using it should not be.**
+**Applied AI builder & educator** · Python automation, agent evaluations and API integrations
 
-My work connects agent reliability, practical product engineering, and education. I start with a human problem, borrow ideas across domains, then build the smallest useful system that can be tested, explained and improved.
+If a support agent says it waited for approval, how would you check? I start with the action it took. In one experiment, I kept the reply exactly the same and changed the order of two tool calls. The tests caught all three altered cases.
 
-[Portfolio](https://alimokhtari-ai.github.io/) · [How I think about AI](docs/AI_PHILOSOPHY.md) · [Project case studies](docs/CASE_STUDIES.md)
+**[Compare the two traces](https://alimokhtari-ai.github.io/#refund)** · [Agent Eval Lab on GitHub](https://github.com/alimokhtari-ai/agent-eval-lab) · [How I think about AI](https://github.com/alimokhtari-ai/alimokhtari-ai/blob/main/docs/AI_PHILOSOPHY.md)
 
-## Selected work
+## Pick a problem
 
-| Project | What it demonstrates | Evidence |
-| --- | --- | --- |
-| [Agent Eval Lab](https://github.com/alimokhtari-ai/agent-eval-lab) | Provider-neutral agent evaluations, tool policies, failure recovery and regression gates | [v0.3.0](https://github.com/alimokhtari-ai/agent-eval-lab/releases/tag/v0.3.0) · [44 core + 75 support fixtures](https://github.com/alimokhtari-ai/agent-eval-lab/blob/main/README.md) |
-| [RAVAL](https://github.com/alimokhtari-ai/alimokhtari-ai.github.io/tree/main/raval) | A Persian vehicle-quote workflow that separates model-assisted extraction from deterministic financial calculation | [Source and limitations](https://github.com/alimokhtari-ai/alimokhtari-ai.github.io/blob/main/raval/README.md) |
-| [DAKHL](https://github.com/alimokhtari-ai/alimokhtari-ai.github.io/tree/main/dakhl) | An offline-first, Persian personal-finance app: local storage, Jalali dates and validated backups | [Live demo](https://alimokhtari-ai.github.io/dakhl/) · [Verification](https://github.com/alimokhtari-ai/alimokhtari-ai.github.io/blob/main/dakhl/README.md) |
-| [Human Simple Frontstage](https://github.com/alimokhtari-ai/human-simple-frontstage) | Agent Skill for clear Persian interfaces and explanations | [Skill + examples](https://github.com/alimokhtari-ai/human-simple-frontstage/tree/main/skills/human-simple-frontstage) |
-| [Plain Language Product Copy](https://github.com/alimokhtari-ai/plain-language-product-copy) | Agent Skill for clear English product language that preserves facts and limitations | [Source](https://github.com/alimokhtari-ai/plain-language-product-copy) |
+| What could go wrong? | What you can inspect |
+| --- | --- |
+| A refund is requested too early | [Agent Eval Lab](https://alimokhtari-ai.github.io/#refund) · 75 support scenarios, with a [reproducible failure](https://github.com/alimokhtari-ai/alimokhtari-ai.github.io/tree/main/refund) |
+| The CRM saves a form twice | [Replay a lost confirmation](https://alimokhtari-ai.github.io/#inquiry) · Two attempts, one record. [Python and SQLite](https://github.com/alimokhtari-ai/alimokhtari-ai.github.io/tree/main/inquiry) |
+| Search returns a convincing but irrelevant answer | [Compare two retrieval policies](https://alimokhtari-ai.github.io/#lookup) · 32 English and Persian questions, including [two missed answers](https://github.com/alimokhtari-ai/alimokhtari-ai.github.io/tree/main/lookup) |
+| A model invents a price | [Watch RAVAL](https://alimokhtari-ai.github.io/raval/) · Optional extraction, versioned data and [decimal calculations](https://github.com/alimokhtari-ai/alimokhtari-ai.github.io/tree/main/raval) |
+| A user wants a ledger without a hosted account | [Try DAKHL](https://alimokhtari-ai.github.io/dakhl/) · Local storage, Jalali dates and [validated backups](https://github.com/alimokhtari-ai/alimokhtari-ai.github.io/tree/main/dakhl) |
 
-The evaluation suites and product demos use synthetic or sample data. They are evidence of tested behavior under defined conditions, not claims about production usage or hosted-model performance.
+The experiments use synthetic data. Each [case study](https://github.com/alimokhtari-ai/alimokhtari-ai/blob/main/docs/CASE_STUDIES.md) explains the test, the trade-off and what remains unverified.
 
-## The way I build
+## How I teach
 
-- Start with a real task, not a model or a trend.
-- Let models handle ambiguity; rely on deterministic code where exactness matters.
-- Keep consequential actions within explicit permission and approval boundaries.
-- Test failure paths and show limitations, not just happy-path demos.
-- Make the result understandable for people who are not AI specialists.
+I ask people to predict what will happen, show the result, then change one detail and let them try again. [Try the refund exercise](https://alimokhtari-ai.github.io/#method). I also build reusable writing skills for [Persian interfaces](https://github.com/alimokhtari-ai/human-simple-frontstage) and [plain English product copy](https://github.com/alimokhtari-ai/plain-language-product-copy).
 
-## Learning & teaching
+## Work with me
 
-I care about helping people understand what AI can and cannot do, then use it independently. My preferred approach is to explain a concept through a tangible example, demonstrate it, practice together and make room for independent work.
+I’m interested in applied AI engineering, workflow automation and customer-facing implementation. A useful starting point is one workflow, the step that fails and what a good outcome looks like. Please use fictional examples.
 
-I welcome conversations about applied AI engineering, agent evaluation, automation, developer tools, and accessible AI products.
+[Portfolio](https://alimokhtari-ai.github.io/) · [LinkedIn](https://www.linkedin.com/in/alimokhtarivip) · [Email](mailto:thisaimentor10@gmail.com)
