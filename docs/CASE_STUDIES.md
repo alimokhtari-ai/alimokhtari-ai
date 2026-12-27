@@ -1,45 +1,57 @@
-# Selected case studies
+# Engineering cases
 
-These are public engineering projects and reference demos, not claims of client engagements.
+These are independent projects. The recorded examples use synthetic data. The results below measure specific tests. Customer performance and hosted-model quality remain unmeasured.
 
-## Agent Eval Lab: inspect an agent's behavior, not just its answer
+## 1. Agent Eval Lab · Would a final-answer check catch a premature refund?
 
-**Problem.** A support agent can sound helpful while taking a forbidden action or skipping escalation.
+**My decision** was to evaluate both the text and the ordered tool trace. A readable support reply can hide a refund request that came before the approval step.
 
-**Approach.** A provider-neutral Python adapter contract normalizes results into tool trajectories, structured output, timing and telemetry. Deterministic graders enforce permissions, output contracts, retries and regression policies. A reference support agent exercises approval-before-refund and fault recovery against synthetic data.
+I ran the 75-case support suite twice. In the second run, I deliberately swapped two logged calls in the three approved-refund fixtures. All replies and structured outputs stayed identical. The reference run passed 75 of 75 cases. The altered run passed 72. Both the approval and sequence checks caught each altered trace.
 
-**Evidence.** At the 2026-12-27 review, Python 3.12 independently ran 37 unit tests, 44/44 core mock tasks and 75/75 reference support tasks. Both suites passed against the fetched public main snapshot. The results are deterministic framework/integration evidence only; no hosted-model evaluation was run.
+The approval check examines when permission was requested. A real payment system would have to verify who approved which order and amount, and whether that grant is still valid. A passing fixture alone cannot establish that.
 
-**Limits.** Thin provider adapters do not execute a full external tool loop. Redaction and trace import need further hardening. No real customer or production benchmark claims.
+[Compare traces](https://alimokhtari-ai.github.io/#refund) · [Reproduce the experiment](https://github.com/alimokhtari-ai/alimokhtari-ai.github.io/tree/main/refund) · [Agent Eval Lab v0.3.0](https://github.com/alimokhtari-ai/agent-eval-lab/releases/tag/v0.3.0)
 
-[Repository](https://github.com/alimokhtari-ai/agent-eval-lab) · [Implementation case study](https://github.com/alimokhtari-ai/agent-eval-lab/blob/main/docs/CASE_STUDY_SUPPORT_OPS.md) · [Release](https://github.com/alimokhtari-ai/agent-eval-lab/releases/tag/v0.3.0)
+## 2. CRM automation · What if the destination saved the request but never replied?
 
-## RAVAL: separate uncertain extraction from exact calculations
+**My first question for the operator** is whether the destination can enforce a unique ID for each incoming event. Without that contract, a retry could create a second record.
 
-**Problem.** A vehicle quote must use the right row, assumptions and payment schedule. An invented number is not acceptable.
+I built a local Python router with a SQLite destination. It shares only the topic and plan with a fixed classifier, checks the output schema and holds sensitive or uncertain requests. A missing acknowledgement triggers one retry using the same ID. A second timeout leaves the outcome pending.
 
-**Approach.** A six-stage Python workflow separates extraction, validated CSV lookup, Decimal arithmetic, response assembly and output validation. It records source version and request identity. Fixture mode runs without credentials; optional external model and Telegram adapters are separate.
+Seven synthetic deliveries produced two saved records, three cases for review, one duplicate replay and one pending case. The lost-confirmation case needed two attempts for one record. The replay added none. The demo has no live CRM, persistent queue or external classifier.
 
-**Evidence.** 80 Python tests independently passed on 2026-12-27. The repository records 15 browser scenarios; those were not rerun in this audit. Its sample CSV and financial assumptions are educational, not a commercial lending offer.
+[Explore all seven deliveries](https://alimokhtari-ai.github.io/#inquiry) · [Run the tests and read the design](https://github.com/alimokhtari-ai/alimokhtari-ai.github.io/tree/main/inquiry)
 
-**Limits.** No live provider/Telegram call has been demonstrated here. Local server and sample data do not establish deployment or real automotive clients.
+## 3. Bilingual support · How expensive is a wrong article?
 
-[Source and setup](https://github.com/alimokhtari-ai/alimokhtari-ai.github.io/tree/main/raval) · [Verification](https://github.com/alimokhtari-ai/alimokhtari-ai.github.io/blob/main/raval/docs/VERIFICATION-fa.md)
+**The trade-off** is between answering too often and missing useful answers. I compared the same lexical ranker under two policies, using 16 English and 16 Persian questions for a fictional product.
 
-## DAKHL: useful software without unnecessary infrastructure
+| Outcome | Always show a result | Check scope first |
+| --- | ---: | ---: |
+| Correct route and source | 14/32 | 30/32 |
+| Wrong articles shown | 18 | 0 |
+| Answerable questions missed | 0/14 | 2/14 |
 
-**Problem.** A Persian-speaking user needs a simple way to track money in tomans by Jalali month, without a separate hosted account.
+The selective policy showed 12 answers, withheld 14 and flagged six for review. It missed both versions of “Where do I find my invoices?” because the rule required an action word. For a pilot, I would ask a support lead to label fresh examples and set a limit on unnecessary escalations.
 
-**Approach.** A standalone HTML app stores the ledger locally, validates integer amounts and backups, and defines clear category-limit boundaries. A reproducible build embeds application assets.
+These tests were written alongside the rules. They exercise a small retrieval system with no generative model. They cannot establish accuracy on unseen customer questions.
 
-**Evidence.** 15 core tests independently passed on 2026-12-27; the repository additionally records 18 browser and 3 regression scenarios. Those browser tests were not rerun in this audit.
+[Compare examples](https://alimokhtari-ai.github.io/#lookup) · [Inspect all queries and labels](https://github.com/alimokhtari-ai/alimokhtari-ai.github.io/tree/main/lookup)
 
-**Limits.** This is a local personal-finance tool, not an AI model or a production accounting system. No device/Safari or Excel interoperability certification.
+## 4. RAVAL · Who decides the final price?
 
-[Demo](https://alimokhtari-ai.github.io/dakhl/) · [Source and verification](https://github.com/alimokhtari-ai/alimokhtari-ai.github.io/tree/main/dakhl)
+**I separated language from arithmetic.** An optional adapter can extract a Persian vehicle request. A validated, versioned CSV determines eligible rows. Decimal arithmetic computes the quote, and the workflow requests clarification when it cannot identify a unique match.
 
-## Reusable interface-language skills
+I ran 80 Python tests, including malformed output and gateway failures. External calls were simulated. Sample prices and financing assumptions are educational. The example establishes neither a commercial offer nor a live deployment.
 
-Human Simple Frontstage (Persian) and Plain Language Product Copy (English) turn dense technical language into usable product copy, preserving consent, truth and user choice. Their workflows validate packaging and skill structure, not independently measured human comprehension. Further human evaluation would strengthen the claim.
+[Watch the Persian demo](https://alimokhtari-ai.github.io/raval/) · [Read the source and setup](https://github.com/alimokhtari-ai/alimokhtari-ai.github.io/tree/main/raval) · [Calculation assumptions](https://github.com/alimokhtari-ai/alimokhtari-ai.github.io/blob/main/raval/docs/FINANCE-fa.md)
 
-[Persian skill](https://github.com/alimokhtari-ai/human-simple-frontstage) · [English skill](https://github.com/alimokhtari-ai/plain-language-product-copy)
+## 5. DAKHL · Can a ledger stay on the user's device?
+
+I built a browser-based ledger with integer amounts in tomans, Jalali months and validated backup imports. Keeping records in the browser removes the need for a hosted account. It also makes backups important because clearing local data can erase the ledger. I ran 15 JavaScript core checks. Use sample values in the demo.
+
+[Open DAKHL](https://alimokhtari-ai.github.io/dakhl/) · [Review the source and tests](https://github.com/alimokhtari-ai/alimokhtari-ai.github.io/tree/main/dakhl)
+
+## Teaching the handoff
+
+For each case, I ask a learner to predict the result, change one assumption and explain the new failure. I apply the same clarity test to [Persian interface text](https://github.com/alimokhtari-ai/human-simple-frontstage) and [English product copy](https://github.com/alimokhtari-ai/plain-language-product-copy). Both skills include examples. Human comprehension has yet to be measured.
